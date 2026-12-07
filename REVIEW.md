@@ -22,7 +22,7 @@ These came out of the October 2026 refactor passes (see REFACTOR.md). Everything
    - Roadmap "Year 5 · 2029" probably should be "2028–2029".
    - The subtitle was changed to "…and the ACS WASC and CIS Accreditation Process", so it no longer implies the school is accredited.
 9. **Safeguarding page.** The live page still shows Strategic Plan text. Point it at `safeguarding.html` with the stub. The page was rebuilt from the Phase 1 copy and the 2026–2027 Child Safeguarding Policy (sources are in `_originals/safeguarding/`). Please confirm:
-   - **Team photos** come from the `images/faculty/` staging set, copied to `images/safeguarding/` and resized to 800px wide (`elin`, `crand`, `mschen`, `jhung`). Dr. Chen's email is now `mschen@`, matching the photo filename.
+   - **Team photos** come from the `images/faculty/` staging set, copied to `images/safeguarding/` and resized to 800px wide (`elin`, `crand`, `mchen`, `jhung`). Dr. Chen's email is `mchen@`, matching the photo filename.
    - **Elis Lin's title** follows the policy ("Elementary School Vice Principal"). The Phase 1 copy and `faculty.html` say "Emotional Wellbeing Specialist".
    - **The principal** appears as "Dr. Chen" because the copy gives no first name.
    - **Nurse email**: the page uses `cwu@` from the Phase 1 copy, but `administration.html` uses `nurse@`.
