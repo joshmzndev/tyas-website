@@ -1,10 +1,11 @@
 #!/bin/sh
 # Print the --h1..--h7 line for cms_stubs.html for each page (all accordions closed, +40px).
-# Usage: tools/measure_heights.sh mun safeguarding ...   (needs google-chrome and network for fonts)
+# Usage: tools/measure_heights.sh mun safeguarding ...   (needs google-chrome or chromium, and network for fonts)
 set -e
 cd "$(dirname "$0")"
 pages=$(echo "$@" | tr ' ' ',')
-google-chrome --headless=new --disable-gpu --no-sandbox --allow-file-access-from-files \
+chrome=$(command -v google-chrome || command -v chromium || command -v chromium-browser) || { echo "google-chrome or chromium not found" >&2; exit 1; }
+"$chrome" --headless=new --disable-gpu --no-sandbox --allow-file-access-from-files \
   --window-size=1400,900 --virtual-time-budget=30000 --dump-dom "file://$PWD/measure.html#$pages" 2>/dev/null \
   | grep -o 'data-r="[^"]*"' | sed 's/&quot;/"/g; s/^data-r="//; s/"$//' \
   | python3 -c '
