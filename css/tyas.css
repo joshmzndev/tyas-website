@@ -1888,6 +1888,39 @@ a.sfg__link:hover {
 }
 
 /* ---- Section 1: Flipbook ---- */
+.tms__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid rgba(var(--info-rgb), .15);
+}
+
+.tms__tab {
+  font-family: 'Crimson Text', serif;
+  font-size: 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: rgba(var(--info-rgb), .5);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding: 12px 0;
+  cursor: pointer;
+  transition: color 0.3s ease-in-out, border-color 0.3s ease-in-out;
+}
+
+.tms__tab:hover {
+  color: var(--primary);
+}
+
+.tms__tab[aria-selected="true"] {
+  color: var(--triadic2);
+  border-bottom-color: var(--primary);
+}
+
 .tms__actions {
   display: flex;
   flex-wrap: wrap;
@@ -1913,6 +1946,10 @@ a.sfg__link:hover {
   border-color: var(--triadic2);
 }
 
+.tms__button[hidden] {
+  display: none;
+}
+
 /* the book fills the frame, so size the frame from the width: two-page spread plus title and buttons */
 .tms__viewer {
   display: block;
@@ -1929,6 +1966,15 @@ a.sfg__link:hover {
 }
 
 @media (max-width: 640px) {
+  .tms__tabs {
+    gap: 20px;
+  }
+
+  .tms__tab {
+    font-size: 16px;
+    letter-spacing: 2px;
+  }
+
   .tms__button {
     padding: 12px 24px;
     font-size: 14px;

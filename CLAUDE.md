@@ -11,6 +11,7 @@ Standalone pages for https://www.tyas.tyc.edu.tw, hosted at `https://portal.tyas
 ## Files
 - Modern pages: `accreditation` (`acc__`), `mll` (`mll__`), `mun` (`mun__`), `safeguarding` (`sfg__`), `strategic_plan` (`stp__`). `acc`/`stp` use a centered title + italic subtitle; the rest use eyebrow + two-line `h2`.
 - Legacy staff pages: `administration`, `faculty` (`<html class="staff__page">` hides the frame scrollbar and pads the sides; a shared `staff__` search bar over `#articleInfo16` cards; `faculty` also has `staff__group` headings with `staff__jump` buttons that scroll the CMS page to a group, `administration` is one flat list; both pages share the same script; repeated IDs, photos from relative `images/faculty/` paths). Their CSS is copied from the live site and keeps its hex colours on purpose.
+- The TYAS Times (`tms__`): `tyas_times.html` has one tab per issue and opens on the current month's tab; each issue is `tyas_times_<month>.html` (a self-contained flipbook), with pages in `images/times/<month>/page-N.jpg` and a PDF at `pdf/tyas_times_<month>_<year>.pdf` (A4, one 1600×2260 JPEG per page). To add an issue, add a tab `<button>` in `tyas_times.html`.
 - `images/<prefix>/` for page images (relative paths). `images/faculty/` holds staff photos, one file per person named first initial + last name, lowercase (`hkan.jpg`). `images/other/` is unreferenced. `pdf/` is embedded via `<iframe src="pdf/...">`. `_originals/` holds source copy and full-size photos.
 
 ## Page rules

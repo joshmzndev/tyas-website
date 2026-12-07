@@ -12,11 +12,49 @@
 <section id="tms_flipbook">
 <div class="workframe">
 <div class="wrapper">
-<div class="tms__actions"><a class="tms__button" href="tyas_times_flipbook.html" rel="noopener" target="_blank">View this in fullscreen</a> <a class="tms__button" download="" href="pdf/tyas_times_november_2026.pdf">Download Printable Version</a></div>
+<!-- One tab per issue, oldest first. data-month is 1-12; data-pdf is pdf/tyas_times_<month>_<year>.pdf, or empty to hide the download button. -->
+<div aria-label="Issues" class="tms__tabs" role="tablist">
+	<button aria-selected="false" class="tms__tab" data-label="November 2026" data-month="11" data-pdf="pdf/tyas_times_november_2026.pdf" data-src="tyas_times_november.html" role="tab" type="button">November</button>
+	<button aria-selected="true" class="tms__tab" data-label="December 2026" data-month="12" data-pdf="pdf/tyas_times_december_2026.pdf" data-src="tyas_times_december.html" role="tab" type="button">December</button>
+</div>
 
-<iframe class="tms__viewer" loading="lazy" src="tyas_times_flipbook.html" title="The TYAS Times, November 2026 flip book"></iframe>
+<div class="tms__actions"><a class="tms__button" href="tyas_times_december.html" id="tms_fullscreen" rel="noopener" target="_blank">View this in fullscreen</a> <a class="tms__button" download="" href="pdf/tyas_times_december_2026.pdf" id="tms_download">Download Printable Version</a></div>
+
+<iframe class="tms__viewer" id="tms_viewer" loading="lazy" role="tabpanel" src="tyas_times_december.html" title="The TYAS Times, December 2026 flip book"></iframe>
 </div>
 </div>
 </section>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tms__tab'));
+  var viewer = document.getElementById('tms_viewer');
+  var fullscreen = document.getElementById('tms_fullscreen');
+  var download = document.getElementById('tms_download');
+
+  function select(tab) {
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+    if (viewer.getAttribute('src') !== tab.dataset.src) viewer.setAttribute('src', tab.dataset.src);
+    viewer.setAttribute('title', 'The TYAS Times, ' + tab.dataset.label + ' flip book');
+    fullscreen.setAttribute('href', tab.dataset.src);
+    if (tab.dataset.pdf) {
+      download.setAttribute('href', tab.dataset.pdf);
+      download.hidden = false;
+    } else {
+      download.removeAttribute('href');
+      download.hidden = true;
+    }
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () { select(tab); });
+  });
+
+  // open on this month's issue, or the latest one if this month has none yet
+  var month = new Date().getMonth() + 1;
+  var current = tabs.filter(function (t) { return Number(t.dataset.month) === month; })[0];
+  select(current || tabs[tabs.length - 1]);
+})();
+</script>
 </body>
 </html>
